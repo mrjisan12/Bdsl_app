@@ -686,13 +686,16 @@ class _SpeechToSignScreenState extends State<SpeechToSignScreen> {
                             color: _listening ? activeColor : idleColor,
                           ),
                           const SizedBox(width: 6),
-                          Text(
-                            _listening
-                                ? 'Listening... Tap to stop'
-                                : 'Tap to speak (বাংলা)',
-                            style: TextStyle(
-                              color: _listening ? activeColor : idleColor,
-                              fontWeight: FontWeight.w800,
+                          Flexible(
+                            child: Text(
+                              _listening
+                                  ? 'Listening... Tap to stop'
+                                  : 'Tap to speak (বাংলা)',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: _listening ? activeColor : idleColor,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
                         ],
