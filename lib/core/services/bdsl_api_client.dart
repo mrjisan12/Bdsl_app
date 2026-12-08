@@ -46,6 +46,10 @@ class BdslApiClient {
       );
       _ensureSuccess(response);
       return jsonDecode(response.body) as Map<String, dynamic>;
+    } on FormatException {
+      throw BdslApiException(
+        'Invalid backend URL (${ApiConfig.baseUrl}). Tap Change IP to fix.',
+      );
     } on TimeoutException {
       throw BdslApiException(
         'Connection timed out (${ApiConfig.baseUrl}). Check Wi-Fi or backend.',
@@ -87,6 +91,10 @@ class BdslApiClient {
       _directoryCacheBaseUrl = ApiConfig.baseUrl;
       _directoryCache = unmodifiable;
       return unmodifiable;
+    } on FormatException {
+      throw BdslApiException(
+        'Invalid backend URL (${ApiConfig.baseUrl}).',
+      );
     } on TimeoutException {
       throw const BdslApiException(
         'Sign directory timed out. Please retry.',
@@ -122,6 +130,10 @@ class BdslApiClient {
       }
       _signCache[cacheKey] = result;
       return result;
+    } on FormatException {
+      throw BdslApiException(
+        'Invalid backend URL (${ApiConfig.baseUrl}).',
+      );
     } on TimeoutException {
       throw const BdslApiException('Sign lookup timed out. Please retry.');
     } on SocketException {
@@ -208,6 +220,9 @@ class BdslApiClient {
 
   static String friendlyError(Object error) {
     if (error is BdslApiException) return error.message;
+    if (error is FormatException) {
+      return 'Invalid backend URL (${ApiConfig.baseUrl}).';
+    }
     if (error is TimeoutException) {
       return 'Connection timed out. Check backend & Wi-Fi.';
     }

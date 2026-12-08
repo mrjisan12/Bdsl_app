@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/config/api_config.dart';
 import '../../core/services/backend_status_service.dart';
+import 'backend_url_dialog.dart';
 import 'premium_card.dart';
 
 class BackendStatusBanner extends StatelessWidget {
@@ -10,32 +11,7 @@ class BackendStatusBanner extends StatelessWidget {
   final bool compact;
 
   Future<void> _showEditIpDialog(BuildContext context) async {
-    final controller = TextEditingController(text: ApiConfig.baseUrl);
-    final updated = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Backend Server URL'),
-        content: TextField(
-          controller: controller,
-          keyboardType: TextInputType.url,
-          decoration: const InputDecoration(
-            hintText: 'http://192.168.10.247:8000',
-            labelText: 'PC IP & Port',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: const Text('Save & Retry'),
-          ),
-        ],
-      ),
-    );
-    controller.dispose();
+    final updated = await showBackendUrlDialog(context);
     if (updated != null && updated.trim().isNotEmpty) {
       ApiConfig.setBaseUrl(updated);
       await BackendStatusService.instance.checkHealth();
@@ -147,16 +123,22 @@ class BackendStatusBanner extends StatelessWidget {
                 IconButton(
                   tooltip: 'Change server IP',
                   visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 32,
+                    minHeight: 32,
+                  ),
                   onPressed: () => _showEditIpDialog(context),
-                  icon: const Icon(Icons.edit_rounded, size: 18),
+                  icon: const Icon(Icons.edit_rounded, size: 17),
                 ),
                 FilledButton.tonalIcon(
                   onPressed: service.checkHealth,
-                  icon: const Icon(Icons.refresh_rounded, size: 16),
+                  icon: const Icon(Icons.refresh_rounded, size: 15),
                   label: const Text('Retry'),
                   style: FilledButton.styleFrom(
                     visualDensity: VisualDensity.compact,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    minimumSize: const Size(0, 32),
                   ),
                 ),
               ] else if (state == BackendHealthState.active) ...[

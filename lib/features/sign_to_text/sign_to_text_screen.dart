@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../../core/models/prediction.dart';
+import '../../core/services/app_settings.dart';
 import '../../core/services/backend_status_service.dart';
 import '../../core/services/bdsl_api_client.dart';
 import '../../core/services/camera_frame_encoder.dart';
@@ -86,6 +87,7 @@ class _SignToTextScreenState extends State<SignToTextScreen>
     WidgetsBinding.instance.addObserver(this);
     _ownsVoiceFeedback = widget.voiceFeedback == null;
     _voiceFeedback = widget.voiceFeedback ?? TtsVoiceFeedbackService();
+    _voiceEnabled = AppSettings.instance.autoSpeakSigns;
 
     if (!widget.skipCameraInit) {
       _initializeCamera();
@@ -569,11 +571,13 @@ class _SignToTextScreenState extends State<SignToTextScreen>
   bool _isPredictionReliable(PredictionFrame frame) {
     final top = frame.topPrediction;
     if (!frame.isConfident || top == null) return false;
+    final directThreshold = AppSettings.instance.confidenceThreshold;
+    final marginThreshold = (directThreshold - 0.10).clamp(0.25, 0.70);
     final second =
         frame.predictions.length > 1 ? frame.predictions[1].confidence : 0.0;
     final margin = top.confidence - second;
-    return top.confidence >= 0.45 ||
-        (top.confidence >= 0.35 && margin >= 0.15);
+    return top.confidence >= directThreshold ||
+        (top.confidence >= marginThreshold && margin >= 0.15);
   }
 
   @visibleForTesting

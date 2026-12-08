@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/theme.dart';
+import '../../core/services/app_settings.dart';
 
 class PremiumCard extends StatelessWidget {
   const PremiumCard({
@@ -20,9 +21,7 @@ class PremiumCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final extra = Theme.of(context).extension<BdslColors>()!;
-    final card = AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOutCubic,
+    final card = Container(
       padding: padding,
       decoration: BoxDecoration(
         color: color ?? extra.glass,
@@ -68,7 +67,9 @@ class _TapScaleState extends State<_TapScale> {
       onTapCancel: () => setState(() => _pressed = false),
       onTapUp: (_) => setState(() => _pressed = false),
       onTap: () {
-        HapticFeedback.selectionClick();
+        if (AppSettings.instance.hapticsEnabled) {
+          HapticFeedback.selectionClick();
+        }
         widget.onTap();
       },
       child: AnimatedScale(

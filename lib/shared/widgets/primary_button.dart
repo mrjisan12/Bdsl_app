@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/services/app_settings.dart';
+
 class PrimaryButton extends StatefulWidget {
   const PrimaryButton({
     super.key,
@@ -37,7 +39,9 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           onPressed: widget.onPressed == null
               ? null
               : () {
-                  HapticFeedback.lightImpact();
+                  if (AppSettings.instance.hapticsEnabled) {
+                    HapticFeedback.lightImpact();
+                  }
                   widget.onPressed!();
                 },
           icon: AnimatedSwitcher(

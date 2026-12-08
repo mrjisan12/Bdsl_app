@@ -30,16 +30,30 @@ class ApiConfig {
     }
   }
 
-  static void setBaseUrl(String rawUrl) {
+  static String? tryNormalizeUrl(String rawUrl) {
     var trimmed = rawUrl.trim();
-    if (trimmed.isEmpty) return;
+    if (trimmed.isEmpty || trimmed.contains(RegExp(r'\s'))) return null;
     if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
       trimmed = 'http://$trimmed';
     }
     if (!RegExp(r':\d+($|/)').hasMatch(trimmed)) {
       trimmed = '${trimmed.replaceFirst(RegExp(r'/+$'), '')}:8000';
     }
-    _baseUrl = _normalizeBaseUrl(trimmed);
+    final normalized = _normalizeBaseUrl(trimmed);
+    final parsed = Uri.tryParse(normalized);
+    if (parsed == null ||
+        !parsed.hasScheme ||
+        parsed.host.isEmpty ||
+        (parsed.scheme != 'http' && parsed.scheme != 'https')) {
+      return null;
+    }
+    return normalized;
+  }
+
+  static void setBaseUrl(String rawUrl) {
+    final normalized = tryNormalizeUrl(rawUrl);
+    if (normalized == null) return;
+    _baseUrl = normalized;
   }
 
   static Uri uri(String path, [Map<String, String>? queryParameters]) {

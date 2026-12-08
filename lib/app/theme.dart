@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class BdslColors extends ThemeExtension<BdslColors> {
   const BdslColors({
@@ -42,46 +43,56 @@ class BdslColors extends ThemeExtension<BdslColors> {
 
 class BdslTheme {
   static const _primary = Color(0xFF4F46E5);
-  static const _cyan = Color(0xFF06B6D4);
-  static const _emerald = Color(0xFF10B981);
+  static const _cyan = Color(0xFF0891B2);
+  static const _emerald = Color(0xFF059669);
 
   static ThemeData light() => _theme(
-    ColorScheme.fromSeed(
-      seedColor: _primary,
-      brightness: Brightness.light,
-      primary: _primary,
-      secondary: _cyan,
-      tertiary: _emerald,
-      surface: const Color(0xFFFAFBFF),
-      error: const Color(0xFFEF4444),
-    ),
-    const BdslColors(
-      cyan: _cyan,
-      emerald: _emerald,
-      glass: Color(0xDFFFFFFF),
-      softShadow: Color(0x1A4F46E5),
-    ),
-  );
+        ColorScheme.fromSeed(
+          seedColor: _primary,
+          brightness: Brightness.light,
+          primary: _primary,
+          secondary: _cyan,
+          tertiary: _emerald,
+          surface: const Color(0xFFF8FAFC),
+          surfaceContainerLow: const Color(0xFFFFFFFF),
+          surfaceContainerHighest: const Color(0xFFEEF2F7),
+          error: const Color(0xFFDC2626),
+        ),
+        const BdslColors(
+          cyan: _cyan,
+          emerald: _emerald,
+          glass: Color(0xFAFFFFFF),
+          softShadow: Color(0x120F172A),
+        ),
+        SystemUiOverlayStyle.dark,
+      );
 
   static ThemeData dark() => _theme(
-    ColorScheme.fromSeed(
-      seedColor: _primary,
-      brightness: Brightness.dark,
-      primary: const Color(0xFF818CF8),
-      secondary: const Color(0xFF22D3EE),
-      tertiary: const Color(0xFF34D399),
-      surface: const Color(0xFF0D1020),
-      error: const Color(0xFFF87171),
-    ),
-    const BdslColors(
-      cyan: Color(0xFF22D3EE),
-      emerald: Color(0xFF34D399),
-      glass: Color(0x99161A2E),
-      softShadow: Color(0x66000000),
-    ),
-  );
+        ColorScheme.fromSeed(
+          seedColor: _primary,
+          brightness: Brightness.dark,
+          primary: const Color(0xFF818CF8),
+          secondary: const Color(0xFF22D3EE),
+          tertiary: const Color(0xFF34D399),
+          surface: const Color(0xFF0B0F1A),
+          surfaceContainerLow: const Color(0xFF13192B),
+          surfaceContainerHighest: const Color(0xFF1E263D),
+          error: const Color(0xFFF87171),
+        ),
+        const BdslColors(
+          cyan: Color(0xFF22D3EE),
+          emerald: Color(0xFF34D399),
+          glass: Color(0xF0141B2D),
+          softShadow: Color(0x55000000),
+        ),
+        SystemUiOverlayStyle.light,
+      );
 
-  static ThemeData _theme(ColorScheme scheme, BdslColors extension) {
+  static ThemeData _theme(
+    ColorScheme scheme,
+    BdslColors extension,
+    SystemUiOverlayStyle overlayStyle,
+  ) {
     final base = ThemeData(
       colorScheme: scheme,
       useMaterial3: true,
@@ -96,6 +107,7 @@ class BdslTheme {
         scrolledUnderElevation: 0,
         backgroundColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
+        systemOverlayStyle: overlayStyle,
         titleTextStyle: base.textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w800,
           color: scheme.onSurface,
@@ -104,8 +116,8 @@ class BdslTheme {
       navigationBarTheme: NavigationBarThemeData(
         elevation: 0,
         height: 72,
-        backgroundColor: scheme.surface.withValues(alpha: .86),
-        indicatorColor: scheme.primaryContainer,
+        backgroundColor: scheme.surfaceContainerLow,
+        indicatorColor: scheme.primary,
         labelTextStyle: WidgetStateProperty.all(
           base.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
         ),

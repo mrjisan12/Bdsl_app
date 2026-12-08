@@ -87,13 +87,23 @@ class _TextToSignScreenState extends State<TextToSignScreen> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        title: const Text('Text to Sign'),
+        title: const Text(
+          'Text to Sign',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           TextButton.icon(
             onPressed: _openDirectory,
-            icon: const Icon(Icons.menu_book_rounded, size: 19),
+            icon: const Icon(Icons.menu_book_rounded, size: 18),
             label: const Text('102 Words'),
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
           ),
+          const SizedBox(width: 4),
         ],
       ),
       body: AppBackground(
@@ -176,10 +186,17 @@ class _TextToSignScreenState extends State<TextToSignScreen> {
                       style: TextStyle(color: scheme.onSurfaceVariant),
                     ),
                     const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      onPressed: _openDirectory,
-                      icon: const Icon(Icons.menu_book_rounded, size: 18),
-                      label: const Text('Browse 102 Supported Words (শব্দ তালিকা)'),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: _openDirectory,
+                        icon: const Icon(Icons.menu_book_rounded, size: 18),
+                        label: const Text(
+                          'Browse 102 Words (শব্দ তালিকা)',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -199,10 +216,17 @@ class _TextToSignScreenState extends State<TextToSignScreen> {
                       style: TextStyle(color: scheme.onSurfaceVariant),
                     ),
                     const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      onPressed: _openDirectory,
-                      icon: const Icon(Icons.menu_book_rounded, size: 18),
-                      label: const Text('Browse 102 Supported Words (শব্দ তালিকা)'),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: _openDirectory,
+                        icon: const Icon(Icons.menu_book_rounded, size: 18),
+                        label: const Text(
+                          'Browse 102 Words (শব্দ তালিকা)',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                   ],
                 ),

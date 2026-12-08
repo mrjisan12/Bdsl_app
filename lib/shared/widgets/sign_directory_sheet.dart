@@ -147,6 +147,7 @@ class _SignDirectorySheetState extends State<SignDirectorySheet> {
                     ),
                     if (!_loading && _error == null)
                       StatusChip(
+                        compact: true,
                         label: _query.trim().isEmpty
                             ? '${_allSigns.length} Words'
                             : '${filtered.length}/${_allSigns.length}',
@@ -257,12 +258,12 @@ class _SignDirectorySheetState extends State<SignDirectorySheet> {
 
     return GridView.builder(
       controller: scrollController,
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
-        childAspectRatio: 2.75,
+        mainAxisExtent: 58,
       ),
       itemCount: filtered.length,
       itemBuilder: (context, index) {

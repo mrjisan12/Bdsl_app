@@ -8,28 +8,27 @@ class AppBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return ColoredBox(
-      color: scheme.surface,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color.alphaBlend(
-                scheme.primaryContainer.withValues(alpha: .28),
-                scheme.surface,
-              ),
-              scheme.surface,
-              Color.alphaBlend(
-                scheme.secondaryContainer.withValues(alpha: .22),
-                scheme.surface,
-              ),
-            ],
-          ),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: isDark
+              ? const [
+                  Color(0xFF0D1326),
+                  Color(0xFF0B0F1A),
+                  Color(0xFF0B1622),
+                ]
+              : const [
+                  Color(0xFFF3F6FF),
+                  Color(0xFFFAFBFF),
+                  Color(0xFFF0FAFC),
+                ],
         ),
-        child: child,
       ),
+      child: child,
     );
   }
 }

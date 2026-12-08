@@ -3,6 +3,8 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import 'app_settings.dart';
+
 /// Abstraction for speaking feedback messages aloud so UI code can be tested
 /// independently of platform TTS channels.
 abstract class VoiceFeedback {
@@ -114,7 +116,7 @@ class TtsVoiceFeedbackService implements VoiceFeedback {
       }
       await _tts.setVolume(1.0);
       await _tts.setPitch(1.0);
-      await _tts.setSpeechRate(0.48);
+      await _tts.setSpeechRate(AppSettings.instance.speechRate);
 
       final banglaLocale = await _findAvailableLocale(_banglaLocales);
       if (banglaLocale != null) {

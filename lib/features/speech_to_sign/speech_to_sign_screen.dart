@@ -576,24 +576,33 @@ class _SpeechToSignScreenState extends State<SpeechToSignScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: const Text('Speech to Sign'),
+          title: const Text(
+            'Speech to Sign',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           actions: [
             TextButton.icon(
               onPressed: _openDirectory,
-              icon: const Icon(Icons.menu_book_rounded, size: 19),
+              icon: const Icon(Icons.menu_book_rounded, size: 18),
               label: const Text('102 Words'),
               style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ),
             TextButton.icon(
               onPressed: () => Navigator.pushNamed(context, AppRoutes.textToSign),
-              icon: const Icon(Icons.keyboard_rounded, size: 19),
+              icon: const Icon(Icons.keyboard_rounded, size: 18),
               label: const Text('Text'),
               style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ),
+            const SizedBox(width: 4),
           ],
         ),
         body: ListView(
@@ -820,10 +829,17 @@ class _SpeechToSignScreenState extends State<SpeechToSignScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      onPressed: _openDirectory,
-                      icon: const Icon(Icons.menu_book_rounded, size: 18),
-                      label: const Text('Browse 102 Supported Words (শব্দ তালিকা)'),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: _openDirectory,
+                        icon: const Icon(Icons.menu_book_rounded, size: 18),
+                        label: const Text(
+                          'Browse 102 Words (শব্দ তালিকা)',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                   ],
                 ),
